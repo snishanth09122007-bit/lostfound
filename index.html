@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claim — Campus Lost &amp; Found</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topbar wrap" style="padding-left:0; padding-right:0;">
+  <div class="brand">
+    <div class="mark">C</div>
+    <div>
+      <div class="name">Claim</div>
+      <div class="sub">Campus lost &amp; found</div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="board">Board</button>
+    <button class="tab-btn" data-tab="admin">Admin</button>
+  </nav>
+</div>
+
+<!-- ================= BOARD VIEW ================= -->
+<div id="view-board">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Live matching — updates as reports come in</div>
+        <h1>Lost it? Found it?<br><em>Let's tie the tags together.</em></h1>
+        <p class="lede">Report a lost or found item in under a minute. Claim checks every new report against the board and flags likely matches automatically — no more scrolling group chats.</p>
+        <div class="hero-cta">
+          <button class="btn btn-rust" id="btn-report-lost">Report something lost</button>
+          <button class="btn btn-teal" id="btn-report-found">Report something found</button>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b id="stat-open">0</b><span>Open reports</span></div>
+          <div class="stat"><b id="stat-matches">0</b><span>Matches found</span></div>
+          <div class="stat"><b id="stat-resolved">0</b><span>Reunited</span></div>
+        </div>
+      </div>
+      <div class="board" aria-hidden="true">
+        <div class="tag-float tag-a"><span class="badge lost">Lost · Today</span><div class="t2">Blue water bottle</div><div class="t3">Near Library, 2nd floor</div></div>
+        <div class="stitch"></div>
+        <div class="tag-float tag-b"><span class="badge found">Found · Today</span><div class="t2">Blue water bottle</div><div class="t3">Library reading room</div></div>
+        <div class="tag-float tag-c"><span class="badge lost">Lost · Yesterday</span><div class="t2">Student ID card</div><div class="t3">Cafeteria block B</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel wrap">
+    <div class="panel-head">
+      <div>
+        <h2>The board</h2>
+        <p>Every open report, freshest first. Tap a card if it's yours.</p>
+      </div>
+    </div>
+    <div class="filters">
+      <input type="text" class="search-input" id="search-input" placeholder="Search by item, keyword, or location…">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="lost">Lost</button>
+      <button class="chip" data-filter="found">Found</button>
+    </div>
+    <div id="match-banners"></div>
+    <div class="grid-cards" id="board-grid"></div>
+  </section>
+</div>
+
+<!-- ================= ADMIN VIEW ================= -->
+<div id="view-admin" style="display:none;">
+  <section class="panel wrap" style="padding-top:34px;">
+    <div class="panel-head">
+      <div>
+        <h2>Admin desk</h2>
+        <p>Verify claims and close out resolved reports.</p>
+      </div>
+    </div>
+    <div class="stat-row" style="margin-top:0; margin-bottom:22px;">
+      <div class="stat"><b id="admin-stat-open">0</b><span>Open reports</span></div>
+      <div class="stat"><b id="admin-stat-resolved">0</b><span>Resolved</span></div>
+      <div class="stat"><b id="admin-stat-categories">0</b><span>Categories in play</span></div>
+    </div>
+    <div class="grid-cards" id="admin-grid"></div>
+  </section>
+</div>
+
+<footer>Claim — a lightweight lost &amp; found board · reports are shared with everyone using this board</footer>
+
+<!-- ================= MODAL ================= -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3 id="modal-title">Report an item</h3>
+    <p class="sub">A couple of details go a long way toward a fast match.</p>
+    <div class="toggle-row">
+      <button class="sel-lost" id="sel-lost">I lost something</button>
+      <button class="sel-found" id="sel-found">I found something</button>
+    </div>
+    <div class="field">
+      <label>What is it?</label>
+      <input type="text" id="f-title" placeholder="e.g. Blue Hydro Flask water bottle">
+    </div>
+    <div class="field">
+      <label>Category</label>
+      <select id="f-category">
+        <option>Electronics</option>
+        <option>ID / Cards</option>
+        <option>Bag / Backpack</option>
+        <option>Keys</option>
+        <option>Water bottle / Flask</option>
+        <option>Clothing</option>
+        <option>Books / Stationery</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Location</label>
+      <input type="text" id="f-location" placeholder="e.g. Library, 2nd floor">
+    </div>
+    <div class="field">
+      <label>Description</label>
+      <textarea id="f-desc" placeholder="Color, brand, distinguishing details…"></textarea>
+    </div>
+    <div class="field">
+      <label>Your name (so people can reach you)</label>
+      <input type="text" id="f-name" placeholder="e.g. Priya S.">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="modal-submit" style="flex:1;">Submit report</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
